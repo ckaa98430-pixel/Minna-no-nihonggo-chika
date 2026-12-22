@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belajar Minna no Nihongo</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f1ff;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px #ddd;
+}
+
+h1 {
+  text-align: center;
+  color: #805ad5;
+}
+
+.subtitle {
+  text-align: center;
+  color: #777;
+}
+
+.info {
+  background: #f0eaff;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.start {
+  background: #805ad5;
+  color: white;
+  width: 100%;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 10px 0;
+  background: #f5f2ff;
+  border: 2px solid transparent;
+}
+
+.option:hover {
+  border-color: #805ad5;
+}
+
+.option:disabled {
+  color: #333;
+  cursor: default;
+}
+
+.correct {
+  background: #d6f5df !important;
+  border-color: #38a169 !important;
+}
+
+.wrong {
+  background: #ffe0e0 !important;
+  border-color: #e53e3e !important;
+}
+
+.next {
+  background: #805ad5;
+  color: white;
+  width: 100%;
+  margin-top: 15px;
+}
+
+.progress {
+  height: 10px;
+  background: #eee;
+  border-radius: 20px;
+  margin: 15px 0;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  background: #805ad5;
+  width: 0%;
+}
+
+.question {
+  font-size: 19px;
+  font-weight: bold;
+  margin: 25px 0;
+}
+
+.result {
+  text-align: center;
+}
+
+.score {
+  font-size: 45px;
+  color: #805ad5;
+  font-weight: bold;
+}
+
+.hidden {
+  display: none;
+}
+
+.explanation {
+  margin-top: 15px;
+  padding: 12px;
+  background: #fff7dc;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>日本語を勉強しましょう by chika untuk ghiva tersayank♡</h1>
+<p class="subtitle">Belajar Minna no Nihongo Bab 1–3</p>
+
+<div id="home">
+  <div class="info">
+    📚 Materi: Bab 1, Bab 2, Bab 3
+    <br><br>
+    📝 Jumlah soal: 30
+    <br><br>
+    🎯 Pilihan ganda
+    <br><br>
+    ⭐ Nilai otomatis
+  </div>
+
+  <button class="start" onclick="startQuiz()">
+    MULAI BELAJAR
+  </button>
+</div>
+
+<div id="quiz" class="hidden">
+
+  <p id="chapter"></p>
+  <p id="number"></p>
+
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <div class="question" id="question"></div>
+
+  <div id="options"></div>
+
+  <div id="explanation" class="explanation hidden"></div>
+
+  <button class="next hidden" id="next" onclick="nextQuestion()">
+    SOAL BERIKUTNYA →
+  </button>
+
+</div>
+
+<div id="result" class="result hidden">
+  <h2>🎉 Kuis Selesai!</h2>
+  <p>Nilai kamu:</p>
+  <div class="score" id="score"></div>
+  <p id="message"></p>
+  <p id="detail"></p>
+
+  <button class="start" onclick="startQuiz()">
+    ULANGI KUIS
+  </button>
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+chapter:"Bab 1",
+q:"わたし ___ チカです。",
+o:["は","の","も","か"],
+a:0,
+e:"Partikel は digunakan untuk menandai topik pembicaraan."
+},
+{
+chapter:"Bab 1",
+q:"わたしは インドネシア ___ です。",
+o:["じん","ご","さん","さい"],
+a:0,
+e:"インドネシアじん artinya orang Indonesia."
+},
+{
+chapter:"Bab 1",
+q:"ミラーさんは かいしゃいんです。 artinya...",
+o:["Miller adalah guru","Miller adalah pegawai perusahaan","Miller adalah dokter","Miller adalah siswa"],
+a:1,
+e:"かいしゃいん berarti pegawai perusahaan."
+},
+{
+chapter:"Bab 1",
+q:"あなたは がくせいです ___。",
+o:["ね","か","も","の"],
+a:1,
+e:"Partikel か digunakan untuk membuat kalimat tanya."
+},
+{
+chapter:"Bab 1",
+q:"わたしは 18 ___ です。",
+o:["にん","さい","じん","ばん"],
+a:1,
+e:"さい digunakan untuk menyebut umur."
+},
+{
+chapter:"Bab 1",
+q:"サントスさん ___ ブラジルじんです。",
+o:["は","を","に","で"],
+a:0,
+e:"は menandai topik kalimat."
+},
+{
+chapter:"Bab 1",
+q:"わたしも がくせいです。 Kata も berarti...",
+o:["Tetapi","Juga","Dari","Bukan"],
+a:1,
+e:"も berarti juga."
+},
+{
+chapter:"Bab 1",
+q:"あのひとは だれですか。 Artinya...",
+o:["Siapa orang itu?","Apa ini?","Di mana orang itu?","Berapa harganya?"],
+a:0,
+e:"だれ berarti siapa."
+},
+{
+chapter:"Bab 1",
+q:"わたしは せんせい ___ ありません。",
+o:["では","の","も","か"],
+a:0,
+e:"ではありません adalah bentuk negatif dari です."
+},
+{
+chapter:"Bab 1",
+q:"はじめまして digunakan ketika...",
+o:["Berpisah","Meminta maaf","Pertama kali berkenalan","Mengucapkan selamat tidur"],
+a:2,
+e:"はじめまして digunakan saat pertama kali berkenalan."
+},
+
+{
+chapter:"Bab 2",
+q:"これは ___ ですか。",
+o:["なん","だれ","どこ","いつ"],
+a:0,
+e:"なん berarti apa."
+},
+{
+chapter:"Bab 2",
+q:"これは わたし ___ ほんです。",
+o:["は","の","か","も"],
+a:1,
+e:"の menunjukkan kepemilikan."
+},
+{
+chapter:"Bab 2",
+q:"これ artinya...",
+o:["Itu (dekat lawan bicara)","Ini","Itu (jauh)","Di sana"],
+a:1,
+e:"これ berarti benda ini, dekat pembicara."
+},
+{
+chapter:"Bab 2",
+q:"それは なんですか。 Artinya...",
+o:["Siapa itu?","Apa itu?","Di mana itu?","Berapa itu?"],
+a:1,
+e:"それはなんですか berarti apa itu?"
+},
+{
+chapter:"Bab 2",
+q:"あれは じしょです。 Artinya...",
+o:["Ini kamus","Itu kamus (dekat lawan bicara)","Itu kamus (jauh dari pembicara dan lawan bicara)","Ini buku"],
+a:2,
+e:"あれ digunakan untuk benda yang jauh dari kedua orang."
+},
+{
+chapter:"Bab 2",
+q:"この ___ は わたしのです。",
+o:["ひと","ほん","どこ","だれ"],
+a:1,
+e:"このほん berarti buku ini."
+},
+{
+chapter:"Bab 2",
+q:"これは だれ ___ かばんですか。",
+o:["は","も","の","に"],
+a:2,
+e:"だれのかばん berarti tas milik siapa."
+},
+{
+chapter:"Bab 2",
+q:"そうです。 Artinya...",
+o:["Bukan","Benar / Ya, begitu","Tidak tahu","Terima kasih"],
+a:1,
+e:"そうです digunakan untuk menyatakan bahwa sesuatu benar."
+},
+{
+chapter:"Bab 2",
+q:"ちがいます artinya...",
+o:["Benar","Berbeda / Bukan","Bagus","Sama"],
+a:1,
+e:"ちがいます digunakan untuk menyatakan bukan atau berbeda."
+},
+{
+chapter:"Bab 2",
+q:"このかたは せんせいです。 Kata このかた berarti...",
+o:["Orang ini (sopan)","Orang itu","Guru itu","Siapa"],
+a:0,
+e:"このかた adalah bentuk sopan dari このひと."
+},
+
+{
+chapter:"Bab 3",
+q:"ここは きょうしつです。 Artinya...",
+o:["Di sana kelas","Di sini kelas","Di mana kelas?","Ini sekolah"],
+a:1,
+e:"ここ berarti di sini."
+},
+{
+chapter:"Bab 3",
+q:"トイレは ___ ですか。",
+o:["だれ","なん","どこ","いつ"],
+a:2,
+e:"どこ digunakan untuk menanyakan tempat."
+},
+{
+chapter:"Bab 3",
+q:"そこは じむしょです。 そこ berarti...",
+o:["Di sini","Di situ (dekat lawan bicara)","Di sana (jauh)","Di mana"],
+a:1,
+e:"そこ berarti di situ, dekat lawan bicara."
+},
+{
+chapter:"Bab 3",
+q:"あそこは しょくどうです。 Artinya...",
+o:["Di sana adalah kantin","Di sini adalah sekolah","Di situ adalah kantor","Di mana kantin?"],
+a:0,
+e:"あそこ berarti di sana, jauh dari kedua orang."
+},
+{
+chapter:"Bab 3",
+q:"うけつけは ___ ですか。",
+o:["いくら","どちら","だれ","なん"],
+a:1,
+e:"どちら dapat digunakan untuk menanyakan lokasi secara sopan."
+},
+{
+chapter:"Bab 3",
+q:"これは いくらですか。 Artinya...",
+o:["Ini apa?","Ini milik siapa?","Berapa harga ini?","Di mana ini?"],
+a:2,
+e:"いくら digunakan untuk menanyakan harga."
+},
+{
+chapter:"Bab 3",
+q:"ここは にほんです。 にほん berarti...",
+o:["Indonesia","Jepang","Korea","China"],
+a:1,
+e:"にほん berarti Jepang."
+},
+{
+chapter:"Bab 3",
+q:"エレベーターは あそこです。 Artinya...",
+o:["Lift ada di sana","Lift ada di sini","Lift ada di situ","Lift ada di mana?"],
+a:0,
+e:"あそこ menunjukkan lokasi yang jauh."
+},
+{
+chapter:"Bab 3",
+q:"くに は どちらですか。 Artinya...",
+o:["Apa nama kamu?","Negara asal Anda dari mana?","Berapa umur kamu?","Di mana sekolah?"],
+a:1,
+e:"くに berarti negara dan どちら menanyakan asal atau arah secara sopan."
+},
+{
+chapter:"Bab 3",
+q:"こちらは わたしの がっこうです。 Artinya...",
+o:["Ini sekolah saya (sopan)","Itu sekolah kamu","Di sana sekolah","Sekolah siapa?"],
+a:0,
+e:"こちら adalah bentuk sopan yang dapat berarti ini atau di sini."
+}
+
+];
+
+let current = 0;
+let correct = 0;
+let answered = false;
+
+function startQuiz() {
+  current = 0;
+  correct = 0;
+
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
+
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+
+  let q = questions[current];
+
+  document.getElementById("chapter").innerText =
+    "📖 " + q.chapter;
+
+  document.getElementById("number").innerText =
+    "Soal " + (current + 1) + " dari 30";
+
+  document.getElementById("bar").style.width =
+    ((current + 1) / 30 * 100) + "%";
+
+  document.getElementById("question").innerText = q.q;
+
+  document.getElementById("explanation").classList.add("hidden");
+  document.getElementById("next").classList.add("hidden");
+
+  let html = "";
+
+  q.o.forEach((option, index) => {
+    html += `
+      <button class="option" onclick="checkAnswer(${index})">
+        ${String.fromCharCode(65+index)}. ${option}
+      </button>
+    `;
+  });
+
+  document.getElementById("options").innerHTML = html;
+}
+
+function checkAnswer(index) {
+  if (answered) return;
+
+  answered = true;
+
+  let q = questions[current];
+  let buttons = document.querySelectorAll(".option");
+
+  buttons.forEach((button, i) => {
+    button.disabled = true;
+
+    if (i === q.a) {
+      button.classList.add("correct");
+    }
+
+    if (i === index && index !== q.a) {
+      button.classList.add("wrong");
+    }
+  });
+
+  if (index === q.a) {
+    correct++;
+  }
+
+  let explanation = document.getElementById("explanation");
+
+  explanation.innerHTML =
+    (index === q.a ? "✅ Jawaban benar!" : "❌ Jawaban belum tepat.") +
+    "<br><br>" + q.e;
+
+  explanation.classList.remove("hidden");
+
+  let next = document.getElementById("next");
+  next.innerText = current === 29 ? "LIHAT NILAI 🎉" : "SOAL BERIKUTNYA →";
+  next.classList.remove("hidden");
+}
+
+function nextQuestion() {
+  current++;
+
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+
+  let nilai = Math.round(correct / 30 * 100);
+
+  document.getElementById("score").innerText = nilai;
+
+  document.getElementById("detail").innerText =
+    "Jawaban benar: " + correct +
+    " dari 30 soal.";
+
+  let message = "";
+
+  if (nilai >= 90) {
+    message = "🏆 Luar biasa! Kamu sudah menguasai materi!";
+  } else if (nilai >= 75) {
+    message = "🌸 Bagus! Terus tingkatkan kemampuanmu!";
+  } else if (nilai >= 60) {
+    message = "💪 Semangat! Sedikit lagi lebih baik!";
+  } else {
+    message = "📚 Jangan menyerah, yuk belajar lagi!";
+  }
+
+  document.getElementById("message").innerText = message;
+}
+
+</script>
+
+</body>
+</html>
